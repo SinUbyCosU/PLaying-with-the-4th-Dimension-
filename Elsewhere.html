@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elsewhere — A fourth direction</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0c111e;color:#f2f4fb;font:15px/1.48 'Segoe UI',system-ui,sans-serif;--dim:#acb9d2;--gold:#ffd487;--mint:#83e4d2;--edge:#2a354e;--bg:#141c2e}
+main{width:min(1140px,94%);margin:auto;padding:20px 0 40px}button,select,.file{font:inherit;font-weight:550;font-size:14px;border:1px solid #3c4962;border-radius:10px;color:inherit;background:#1b263e;padding:10px 15px;cursor:pointer;touch-action:manipulation}button:hover,.file:hover{background:#263653;border-color:#8398b9}button:focus-visible,.file:focus-within,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{cursor:default;opacity:.46}button:active:not(:disabled){transform:translateY(1px)}.main{color:#10252b;background:var(--mint);border-color:transparent}.main:hover{background:#acf3e6}h1,h2,p{margin:0}h1{font:normal clamp(31px,4vw,49px)/1.14 Georgia,serif;letter-spacing:-.035em}h2{font:normal 29px/1.15 Georgia,serif;letter-spacing:-.02em}p{color:#c6cfe0}small,.caps,output{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.065em;color:var(--dim)}small,.caps{text-transform:uppercase}.row,header,.brand,.line,.opts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{gap:14px}.opts{justify-content:start;gap:7px}.brand svg{width:49px;flex-shrink:0}.brand small{color:#a7b7d2}.bar{display:grid;grid-template-columns:repeat(4,1fr);margin:21px 0 13px;gap:6px}.bar button{text-align:left;padding:13px 15px;background:transparent;color:var(--dim);border-color:var(--edge);font-size:15px}.bar b{font:normal 13px monospace;margin-right:8px}.bar button[aria-pressed=true]{color:var(--mint);background:#142d36;border-color:#427c7e}.bar button:hover{background:#1b293d}.panel{background:var(--bg);border:1px solid var(--edge);border-radius:19px;overflow:hidden}.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.field{position:relative;min-width:0;display:flex;flex-direction:column;background:#0e182a}.screen{position:relative;flex:1;min-height:387px}.sky{position:absolute;inset:0;width:100%;height:100%}.corner{position:absolute;left:20px;top:17px;right:20px;pointer-events:none}.corner small:last-child{color:var(--mint)}.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;position:absolute;bottom:16px;left:8px;right:8px;font-size:13px;color:#d0d9ea}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--mint)}.legend span+span i{background:var(--gold)}.status{background:#151f33;padding:15px 20px;border-top:1px solid var(--edge);min-height:76px}.status strong{font-size:16px;color:var(--gold)}.status p{font-size:14px;margin-top:3px}.control{padding:22px;display:flex;flex-direction:column;gap:14px}.control>small{color:var(--gold)}.control p{font-size:15px;line-height:1.55}.move{display:grid;gap:8px;grid-template-columns:1fr 1fr}.move button{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;gap:5px}.move .fourth{background:#17353d;border-color:#397774;padding:16px 12px;color:#a1f3df;font-size:16px}.move .fourth:hover{background:#1d4950}kbd{display:inline-block;text-align:center;min-width:25px;border:1px solid #ffffff3a;background:#ffffff09;color:#e4ecf5;border-radius:5px;padding:2px 5px;font:13px/1.45 monospace}#actions button.main{flex:1;padding:13px}.detail{font-size:13px!important;color:var(--dim)!important}.spacer{margin-top:auto}.spacer button{padding:5px 0;border:0;background:none;font-size:13px;color:#c1d0e4}.spacer button:hover{color:white;text-decoration:underline}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.strip span{background:#10182a;border-radius:8px;text-align:center;color:#ced9ed;padding:7px 2px;font:14px/1.5 monospace}.strip .hot{color:var(--gold)}.strip .match{color:var(--mint)}[hidden]{display:none!important}.tools{margin-top:14px;padding:17px 21px}details summary{cursor:pointer;font-size:16px;font-weight:600}.tools p{margin:10px 0;font-size:14px}.tools li{margin:9px 0;color:#c7d3e4}.tools ol{padding-left:23px}#plot{width:100%;height:155px;display:block}.tools .opts{margin-top:14px}.file{position:relative}.file input{position:absolute;width:1px;height:1px;opacity:0}.pill{font-size:13px;color:var(--mint)}.stats{display:flex;justify-content:space-between;margin:17px 1px 0;gap:10px;flex-wrap:wrap}#stat{font-variant-numeric:tabular-nums}.foot{color:#9eacc9;font-size:13px;margin:18px 2px 0}#sound[aria-pressed=true]{color:var(--mint)}.keynote{color:#b2c1d9;font-size:13px}.tools select{max-width:100%}#mnote{min-height:1em}
+@media(max-width:830px){main{width:min(96%,620px);padding-top:13px}.layout{grid-template-columns:1fr;gap:10px}.screen{min-height:clamp(252px,37vh,365px)}.bar{margin:14px 0 9px;gap:5px}.bar button{font-size:13px;text-align:center;padding:8px 3px}.bar b{display:none}.status{min-height:0;padding:10px 15px}.control{padding:16px;gap:10px}h2{font-size:26px}.legend{bottom:9px;gap:14px;font-size:12px}.corner{top:10px;left:13px;right:13px}.opts button,header button{font-size:13px;padding:8px 10px}.move .fourth{padding:11px}.move button{padding:7px 10px}.tools{padding:15px}.brand svg{width:34px}.brand{gap:7px}.brand small{font-size:10px}.control p{font-size:14px}small{font-size:11px}.control>small{display:none}}
+@media(max-width:520px){main{width:94%}.brand small{display:none}.brand svg{width:28px}header{gap:5px}.brand h1{font-size:29px}.screen{min-height:clamp(225px,31vh,300px)}.status p{font-size:13px}.bar button{font-size:12px}.control{padding:13px}#track{padding:7px}header button{font-size:12px;padding:7px}.move{gap:5px}.move button{font-size:13px}.legend{font-size:11px}.tools .opts{gap:6px}.tools button,.file{font-size:12px;padding:8px}#sound{max-width:103px}#counter{display:none}}
+#audioPanel{padding:10px 14px;margin:12px 0 0;font-size:14px}#audioPanel button{padding:7px 10px}#volume{width:100px;accent-color:var(--mint)}
+@media(max-width:520px){#sound{max-width:none}#audioPanel{padding:9px}#audioPanel button{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 50 50" aria-hidden="true" fill="none"><circle cx="25" cy="25" r="18" stroke="#8bdfd5" stroke-width="1.5"/><ellipse cx="25" cy="25" rx="24" ry="9" stroke="#ffd487" stroke-width="1.5" transform="rotate(-35 25 25)"/><circle cx="25" cy="25" r="4" fill="#ffd487"/></svg><div><h1>Elsewhere</h1><small>A fourth spatial direction</small></div></div>
+<div class="opts"><button id="sound" aria-pressed="true">Mute</button><button id="logs">Progress</button></div></header>
+<section id="audioPanel" class="panel row">
+<div class="opts"><button id="again">Test sound</button><label class="opts">Volume <input type="range" id="volume" min="5" max="100" value="60"></label><button id="method">Try alternate audio</button></div>
+<span id="audioState" class="keynote" role="status">Each move plays a note. Press J to begin.</span>
+</section>
+<nav class="bar" aria-label="Exercises"><button data-mode="0"><b>01</b>First touch</button><button data-mode="1"><b>02</b>Glass box</button><button data-mode="2"><b>03</b>Find home</button><button data-mode="3"><b>04</b>Blind return</button></nav>
+<div class="layout">
+<section class="panel field"><div class="screen" id="screen"><canvas class="sky" id="sky" role="img" aria-label="The central gap ring contracts as you approach."></canvas><div class="row corner"><small id="scene"></small><small id="trial"></small></div>
+<div class="legend" id="legend"><span><i></i>You</span><span><i></i>Target</span></div></div>
+<div class="status" role="status" aria-live="polite"><output id="pitch" style="float:right;color:#95e7da;margin-left:6px"></output><strong id="signal"></strong><p id="feedback"></p></div></section>
+<section class="panel control">
+<small id="eyebrow"></small><h2 id="heading"></h2>
+<p id="help"></p><div id="strip" class="strip" hidden></div>
+<div class="move" id="move"></div>
+<div class="opts" id="actions"></div>
+<p class="detail" id="extra"></p>
+<div class="spacer row"><button id="restart">Restart exercise</button><button id="explain">How it works ↘</button></div>
+</section></div>
+<div class="stats"><span class="keynote" id="mnote"></span><span class="keynote" id="counter"></span></div>
+<details class="tools panel" id="history"><summary>My progress</summary>
+<div class="row" style="margin-top:15px"><select id="track" aria-label="Exercise for progress graph"><option>First touch</option><option>Glass box</option><option>Find home</option><option>Blind return · 4D</option><option>Blind return · 3D</option></select><span id="stat" class="pill"></span></div>
+<canvas id="plot" role="img" aria-label="Score history"></canvas><p id="scoreinfo"></p>
+<p id="store"></p><div class="opts"><button id="export">Save progress</button><label class="file">Restore progress<input type="file" id="import" accept=".json,application/json"></label><button id="clear">Clear history</button></div><p id="msg" role="status"></p>
+</details>
+<details class="tools panel" id="about"><summary>How to practise</summary>
+<p>Start with a few minutes. Put your left and right index fingers on F and J or tap the paired buttons. These keys move you in opposite directions along the same extra spatial axis. The ordinary world has three independent directions. In this simulation, W adds one more.</p>
+<ol><li><b>First touch.</b> Both points have identical X, Y and Z. The ring measures distance between them. In later rounds the target may be on either side. Make one small probe, notice the change and adjust. Higher notes mean closer. Tap Test sound for three rising notes. Each F or J press plays a pitch and displays its frequency. For silence, check the tab and device volume or try the alternate player. Blind return plays identical taps so sound gives no position information.</li>
+<li><b>Glass box.</b> Imagine a dot trapped inside a square on paper. Lift it off the page, carry it sideways and lower it again. Here the box is sealed along X, Y and Z, with walls only at W = 0. A trip along W lets you go around those walls. The dashed box marks where the walls were when you leave their slice.</li>
+<li><b>Find home.</b> The readout gives the steps remaining from you to home. Left and right control X, up and down control Y, and near and far control Z. W is hidden. A frame shows the target's 3D projection. The gap ring always measures the full four-dimensional distance.</li>
+<li><b>Blind return.</b> Watch six steps from home. When they end, use the controls to return and submit once. The display and sound give no position feedback. Two 3D and two 4D routes alternate per set. All routes take four steps to undo optimally and include every active axis. Both conditions finish √6 units from home. In 4D one of the three ordinary axes cancels out and W always contributes to the return.</li></ol>
+<p><b>Try a baseline.</b> You can open Blind return before practising. Compare later attempts with the same condition, preferably on different days. Record whether you counted, pictured the route, sensed a direction or used a mix. Try a fresh set after a day off. A short run is enough. A higher score can come from counting or remembering a rule.</p>
+<p><b>What is measured?</b> Movement directions are simulated. You can learn the key mappings, use working memory or improve at counting. The projected field is a guide. Its shadows can coincide at different positions. The distance between points is √(ΔX² + ΔY² + ΔZ² + ΔW²). Trials use discrete steps. Blind routes are randomized within the constraints above. Only completed trials enter the chart. All numbers are personal practice measures.</p>
+</details>
+<p class="foot">This is an exploratory spatial exercise. Success measures performance on these tasks. It cannot establish a new conscious sense of space.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t, dots=['X','Y','Z','W'];
+const names=['Left','Right','Down','Up','Near','Far','Kata','Ana'], keys=['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','s','w','f','j'], chars=['←','→','↓','↑','S','W','F','J'];
+const titles=['First touch','Glass box','Find home','Blind return'], limits=[4,2,3,4];
+const zero=()=>[0,0,0,0],norm=x=>Math.hypot(...x),sub=(p,q)=>p.map((v,i)=>v-q[i]),sum=x=>x.reduce((s,v)=>s+Math.abs(v),0),rand=n=>Math.floor(Math.random()*n),sign=()=>rand(2)?1:-1;
+function step(p,k){const a=p.slice();a[Math.floor(k/2)]+=k%2?1:-1;return a}
+function shuffled(a){a=a.slice();for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function path(d){
+ // Net distance four in either condition. The cancelling pair obscures it.
+ for(;;){
+ // Match 3D and 4D net lengths as well as total steps. In 4D, the
+ // cancelling pair visits the remaining ordinary axis. W always matters.
+ const r=rand(3),axes=d===4?[0,1,2,3].filter(i=>i!==r):[0,1,2];
+ const dir=axes.map(i=>2*i+rand(2));dir.push(dir[rand(3)]);
+ const a=shuffled([...dir,2*r,2*r+1]);
+ if(a.every((v,i)=>i===0||(v^1)!==a[i-1]))return a;
+ }}
+let st,mode=0,round=0,sound=true,audio,interval=0,loop=0,orders=[],historyData=[],persistent=true;
+const storeKey='elsewhere.trials.1';
+function good(a){return Array.isArray(a)&&a.every(r=>r&&Number.isInteger(r.track)&&r.track>=0&&r.track<5&&Number.isFinite(r.score)&&r.score>=0&&Number.isFinite(r.moves)&&typeof r.time==='string'&&typeof r.id==='string')}
+try{let x=JSON.parse(localStorage.getItem(storeKey)||'[]');if(good(x))historyData=x;localStorage.setItem(storeKey,JSON.stringify(historyData))}catch(e){persistent=false}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(historyData));persistent=true}catch(e){persistent=false}storageNote()}
+function storageNote(){put('store',persistent?'Saved in this browser on this device. Download a backup before moving or renaming the file.':'This browser has disabled local storage. Save progress before closing the tab and restore it next time.');put('mnote',persistent?'Progress stays on this device. Save a backup under Progress.':'Session only. Choose Progress → Save progress before leaving.');put('counter',historyData.length+' completed trials')}
+const sr=24000;
+let player=null,active=null,serial=0,backup=false;
+const testNotes=[[392,0,.36],[523.25,.39,.36],[659.25,.78,.52]];
+function samples(notes){
+ const pcm=new Float32Array(Math.ceil(sr*Math.max(...notes.map(n=>n[1]+n[2]))));
+ const volume=Number($('volume').value||60)/100*.40;
+ for(const [hz,delay,t] of notes){
+  const start=Math.round(sr*delay);
+  for(let j=0;j<Math.floor(t*sr);j++){
+   const x=j/sr,env=Math.max(0,Math.min(1,x/.018,(t-x)/(.37*t)));
+   pcm[start+j]+=volume*env*(.86*Math.sin(2*Math.PI*hz*x)+.14*Math.sin(4*Math.PI*hz*x));
+  }
+ }
+ return pcm
+}
+function wav(pcm){
+ const bytes=new Uint8Array(44+pcm.length*2),v=new DataView(bytes.buffer);
+ const label=(i,s)=>{for(const a of s)bytes[i++]=a.charCodeAt(0)};
+ label(0,'RIFF');v.setUint32(4,bytes.length-8,true);label(8,'WAVEfmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+ label(36,'data');v.setUint32(40,bytes.length-44,true);
+ pcm.forEach((x,i)=>v.setInt16(44+i*2,Math.round(32767*x),true));
+ let data='';for(let i=0;i<bytes.length;i+=4096)data+=String.fromCharCode(...bytes.subarray(i,i+4096));
+ return 'data:audio/wav;base64,'+btoa(data)
+}
+function stopCue(){
+ serial++;if(active){try{active.stop()}catch(e){}active=null}
+ if(player)player.pause()
+}
+function audioState(message){
+ put('sound',sound?'Mute':'Unmute');$('sound').setAttribute('aria-pressed',sound);
+ $('audioPanel').hidden=false;put('audioState',message);
+ put('method',backup?'Use Web Audio':'Try alternate audio')
+}
+async function playCue(notes,testing=false){
+ if(!sound)return;
+ stopCue();const id=serial,pcm=samples(notes);
+ if(testing)audioState('Starting audio…');
+ if(!backup){
+  try{
+   if(!audio||audio.state==='closed')audio=new (window.AudioContext||window.webkitAudioContext)();
+   if(audio.state!=='running'){
+    await Promise.race([audio.resume(),new Promise((resolve,reject)=>setTimeout(()=>reject(Error('timeout')),1000))]);
+   }
+   if(id!==serial)return;
+   if(audio.state!=='running')throw Error('paused');
+   const buf=audio.createBuffer(1,pcm.length,sr);buf.getChannelData(0).set(pcm);
+   const src=audio.createBufferSource();src.buffer=buf;src.connect(audio.destination);active=src;
+   src.onended=()=>{src.disconnect();if(active===src)active=null};src.start();
+   if(testing)audioState('Sound on. Try J and F in First touch.');
+   return
+  }catch(err){if(id!==serial)return;backup=true}
+ }
+ try{
+  if(!player)player=new Audio();
+  player.src=wav(pcm);player.muted=false;await player.play();
+  if(id===serial)audioState(testing?'Alternate player · Listen for three rising notes.':'Alternate player · Sound enabled.')
+ }catch(err){
+  if(id!==serial)return;
+  sound=false;put('pitch','Blocked');audioState('Playback blocked. Download this file, open it in a browser and press Test sound.')
+ }
+}
+function testSound(){sound=true;put('pitch','Test');playCue(testNotes,true)}
+function stepCue(k,kind){
+ if(!sound){put('pitch','Muted');return}
+ const label=chars[k]+' · ';
+ let notes, info;
+ if(kind==='blind'){
+  notes=[[480,0,.17]];info='Tap'
+ }else if(kind==='wall'){
+  notes=[[310,0,.16],[230,.16,.22]];info='Glass'
+ }else if(kind==='contact'){
+  notes=[[590,0,.21],[810,.21,.38]];info='Contact'
+ }else{
+  const hz=Math.round(240+670/(1+.43*distance()));
+  notes=[[hz,0,.48]];info=hz+' Hz'
+ }
+ put('pitch',label+info);
+ playCue(notes)
+}
+$('sound').onclick=()=>{
+ if(!sound){testSound();return}
+ sound=false;stopCue();put('pitch','Muted');audioState('Muted. Choose Unmute to hear movement again.')
+};
+$('again').onclick=testSound;
+$('method').onclick=()=>{backup=!backup;testSound()};
+$('volume').onchange=testSound;
+function distance(){return norm(sub(st.goal,st.pos))}
+function showFeedback(a,b){put('signal',a);put('feedback',b)}
+function add(label,fn,primary=false){const b=document.createElement('button');b.textContent=label;if(primary)b.className='main';b.onclick=fn;$('actions').append(b);return b}
+function resetActions(){$('actions').replaceChildren()}
+function allowed(k){return st.phase==='move'&&k>=0&&k<8&&(mode!==0||k>=6)&&(mode!==3||k<2*st.dim)}
+function controls(){
+ $('move').replaceChildren();
+ for(const k of [6,7,0,1,3,2,4,5]){if(!allowed(k))continue;let b=document.createElement('button');if(k>=6)b.className='fourth';b.innerHTML='<span>'+names[k]+'</span><kbd>'+chars[k]+'</kbd>';b.onclick=()=>takeStep(k);$('move').append(b)}
+ $('move').hidden=!$('move').children.length;
+}
+function readout(){
+ const el=$('strip');el.hidden=st.phase!=='move'||(mode!==1&&mode!==2);
+ if(el.hidden)return;
+ el.replaceChildren();sub(st.goal,st.pos).forEach((v,i)=>{let span=document.createElement('span'),hidden=mode===2&&i===3;span.textContent=dots[i]+' '+(hidden?'?':(v>0?'+':'')+v);if(!hidden)span.className=v===0?'match':'hot';el.append(span)})
+}
+function start(m,r=0){
+ stopCue();put('pitch',sound?'':'Muted');cancelAnimationFrame(loop);clearTimeout(interval);mode=m;round=r;if(!round)orders=rand(2)?[4,3,4,3]:[3,4,3,4];
+ st={pos:zero(),goal:zero(),phase:'move',moves:0,dim:4,blocked:0,log:[],started:0};
+ const s=st;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+ $('track').selectedIndex=mode;resetActions();
+ put('trial',(round+1)+' / '+limits[mode]);put('eyebrow','0'+(mode+1)+'  ·  '+titles[mode]);$('legend').hidden=mode===3;
+ if(mode===0){
+  s.goal[3]=r?sign()*(2+rand(4)):3;
+  put('scene','Same X, Y, Z');put('heading',r?'Which way is closer?':'Close the gap');
+  put('help',r?'The target moved. Try one step in either direction. Keep going if the ring shrinks. Reverse if it grows.':'You and the gold target look lined up. Tap Ana or press J once. Watch the gold ring while the centre stays still.');
+  put('extra','F and J move along the same hidden axis in opposite directions. A smaller ring and a higher note mean closer.');
+  showFeedback('Two points share one shadow',r?'The target could be on either side.':'The ring measures their separation along W.')
+ }else if(mode===1){
+  s.goal=r?[0,0,-3,0]:[3,0,0,0];
+  put('scene','Glass walls at W = 0');put('heading','Escape the sealed box');
+  put('help',r?'This time the target is nearer to you along Z. Reach it without crossing a wall.':'Try Right. Feel where the wall stops you. Then take one step Ana, move right until X reads 0 and return with Kata.');
+  put('extra','Steps to target are shown above the keys. Positive means Right, Up, Far or Ana. Negative means the opposite.');
+  showFeedback('The box is sealed in three directions','Its walls extend through only one W layer.')
+ }else if(mode===2){
+  s.goal=[sign()*(rand(2)+1),sign()*(rand(2)+1),sign()*(rand(2)+1),sign()*(2+rand(3))];
+  put('scene','Four-axis navigation');put('heading','Find your way home');
+  put('help','Bring X, Y and Z to zero, then follow the ring along W. You can also mix the directions and try a shorter route.');
+  put('extra','Positive means Right, Up or Far. Negative means Left, Down or Near. F and J move along W.');
+  showFeedback('Aim for contact','Numbers show steps left to home. W is hidden.')
+ }else{
+  s.phase='ready';s.dim=orders[r];s.route=path(s.dim);s.shown=-1;
+  $('track').selectedIndex=s.dim===4?3:4;
+  put('scene',s.dim+'D  ·  Path memory');put('heading','Remember the way back');
+  put('help','Watch six moves from home. After the last one, make your own moves to return. You will get no hints until you submit.');
+  put('extra',s.dim===4?'Ana and Kata cancel each other. So do Left and Right, Up and Down, and Near and Far.':'This comparison round uses only X, Y and Z. Near and Far are opposites.');
+  showFeedback(s.dim+'D trial','Each move appears for 1.5 seconds. You can restart the exercise to get a fresh set.');
+  add('Show my route',watch,true)
+ }
+ s.opt=sum(s.goal)+(mode===1?2:0);controls();readout();draw();if($('history').open)plot();if(sound)put('audioState',mode===3?'Blind return uses the same tap for every move.':'Each move plays a note. Higher means closer.')
+}
+function watch(){
+ if(st.phase!=='ready')return;
+ st.phase='watch';resetActions();const s=st;
+ function tick(){
+ if(s!==st)return;
+ if(s.shown===5){s.phase='move';s.opt=sum(s.pos);s.end=s.pos.slice();s.started=performance.now();controls();add('Submit position',finish,true);showFeedback('Your turn','0 moves made. Submit when you think you are home.');put('heading','Where is home?');put('help','Use the controls to undo the trip. The field stays dark while you move.');draw();return}
+ s.shown++;s.pos=step(s.pos,s.route[s.shown]);showFeedback('Move '+(s.shown+1)+' of 6','Watch the direction and remember your displacement.');draw();interval=setTimeout(tick,1500)
+ }tick()
+}
+function takeStep(k){
+ if(!allowed(k))return;
+ if(sound)put('audioState',mode===3?'Blind return · Same tap on every step.':('Movement sound · '+(backup?'Alternate player':'Web Audio')));
+ const s=st,before=distance();if(!s.started)s.started=performance.now();
+ let q=step(s.pos,k);s.moves++;s.log.push(k);
+ const hit=mode===1&&q[3]===0&&Math.max(...q.slice(0,3).map(Math.abs))===1;
+ if(hit){stepCue(k,'wall');s.blocked++;showFeedback('Glass stopped you',s.pos[3]===0?'Keep X, Y and Z fixed. Step Ana or Kata to leave this layer.':'You are over a wall. Move one more step away from the centre before returning.');draw();return}
+ s.pos=q;
+ stepCue(k,mode===3?'blind':distance()===0?'contact':'move');
+ if(mode===3){showFeedback(names[k]+' recorded',s.moves+' move'+(s.moves===1?'':'s')+' made. No position feedback.');draw();return}
+ const after=distance();
+ if(after===0){finish();return}
+ const closer=after<before;
+ if(mode===1){
+  showFeedback(q[3]?'The walls are in another layer':'Back in the glass layer',q[3]?'Move past the box before returning along W.':'You can now reach the target if the box is out of your way.')
+ }else{
+  showFeedback(closer?'Closer':'Farther away',mode===0?(closer?'Your last step shortened the gap.':'Try the opposite key to shrink the ring.'):(sum(sub(s.goal,s.pos).slice(0,3))===0?'Your shadows overlap. Find the remaining gap along W.':'The ring includes all four directions.'));
+  if(mode===0&&!round)put('help',closer?'Notice what stayed still. The two points look aligned even while you are getting closer. Continue until they touch.':'Reverse your last move and follow the shrinking ring.')
+ }
+ readout();refresh()
+}
+function finish(){
+ if(st.phase!=='move')return;
+ const s=st,blind=mode===3,err=distance();s.phase='done';controls();resetActions();readout();
+ const track=blind?(s.dim===4?3:4):mode;
+ const rec={id:Date.now()+'-'+Math.random().toString(36).slice(2),time:new Date().toISOString(),track:track,
+ score:blind?err:s.moves-s.opt,moves:s.moves,blocked:s.blocked,minimum:s.opt,seconds:+((performance.now()-s.started)/1000).toFixed(2),target:s.goal,endpoint:s.pos,actions:s.log,route:s.route||[],strategy:''};
+ historyData.push(rec);save();if(blind&&!err&&sound)playCue([[590,0,.21],[810,.21,.38]]);
+ showFeedback(blind?(err===0?'Exactly home':'Miss distance   '+err.toFixed(2)):'Contact',blind?'Final offset   '+s.pos.slice(0,s.dim).map((v,i)=>dots[i]+' '+v).join('  ·  '):s.moves+' steps taken. Shortest path '+s.opt+' steps.'+(s.blocked?' Wall contacts '+s.blocked+'.':''));
+ put('heading',blind?'How did you find your way?':mode===0?'Same shadow, now touching':mode===1?'You went around the walls':'Home in four dimensions');
+ put('help',blind?'You travelled '+s.route.map(k=>names[k]).join(' → ')+'. What did you rely on?':mode===0?'The target was '+Math.abs(s.goal[3])+' steps '+(s.goal[3]>0?'Ana':'Kata')+' from you. Only the W gap changed.':mode===1?'The glass stayed intact. You used a direction in which the box had no walls.':'You matched the three visible coordinates and the hidden one.');
+ if(blind){
+  const sel=document.createElement('select');sel.setAttribute('aria-label','How you navigated');sel.style.width='100%';
+  for(const t of ['Optional reflection','Counted steps','Pictured the path','Felt a direction','Mixed strategies','Guessed'])sel.add(new Option(t,t));
+  sel.onchange=()=>{rec.strategy=sel.selectedIndex?sel.value:'';save()};$('actions').append(sel);
+ }
+ const last=round===limits[mode]-1;
+ add(last?(mode===3?'View progress':'Next · '+titles[mode+1]):'Next trial',()=>{if(last&&mode===3)openDetail('history');else start(last?mode+1:mode,last?0:round+1)},true);
+ if(last&&mode===3)add('New set',()=>start(3));
+ put('extra',blind?'An exact return scores 0 error. Compare 3D with 4D over several sessions.':'The next trial starts only when you are ready.');
+ refresh();plot()
+}
+const mint='#86efdb',gold='#ffd38c',white='#ecf2ff',dim='#9baecf';
+function sheet(el){
+ const w=el.clientWidth,h=el.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1);
+ const c=el.getContext('2d');if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)}
+ c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);return {c,w,h}
+}
+function circle(c,x,y,r,col,line=0){c.beginPath();c.arc(x,y,r,0,2*Math.PI);if(line){c.strokeStyle=col;c.lineWidth=line;c.stroke()}else{c.fillStyle=col;c.fill()}}
+function stroke(c,a,b,col,width=1){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=width;c.stroke()}
+function textAt(c,t,x,y,col,size,style='sans-serif',align='center'){c.fillStyle=col;c.font=size+'px '+style;c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+function glow(c,x,y,r,colour){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,colour);g.addColorStop(1,'rgba(10,20,37,0)');circle(c,x,y,r,g)}
+function draw(){
+ if(!st)return;
+ const {c,w,h}=sheet($('sky'));if(!w||!h)return;
+ const x=w*.5,y=h*.5,s=Math.min(w*.46,(h-74)*.5),a=st,blind=mode===3,done=a.phase==='done';
+ const g=c.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.72);g.addColorStop(0,'#202c4a');g.addColorStop(.64,'#10192c');g.addColorStop(1,'#0a1222');c.fillStyle=g;c.fillRect(0,0,w,h);
+ let v=9271;function r(){v=(v*16807)%2147483647;return v/2147483647}
+ for(let i=0;i<Math.floor(w*h/1350);i++)circle(c,r()*w,r()*h,.25+r()*.85,'rgba(192,218,255,'+(.14+r()*.45)+')');
+ if(blind&&!done){
+  for(let j=1;j<4;j++)circle(c,x,y,s*j*.31,'#ffffff10',1);
+  const k=a.route[a.shown],watching=a.phase==='watch';
+  const label=watching?names[k]:a.phase==='ready'?'Home':'Where are you?';
+  textAt(c,label,x,y-7,watching&&k>=6?gold:mint,Math.min(s*.41,42,w/9),'Georgia,serif');
+  textAt(c,watching?chars[k]:a.phase==='ready'?'Route starts here':'Position hidden',x,y+Math.min(s*.4,41),dim,15,'monospace');
+  for(let j=0;j<6;j++)circle(c,x-50+j*20,y+s*.86,3,j<=a.shown?mint:'#50617d');
+  return
+ }
+ if(mode===0){
+  const d=distance(),R=Math.max(18,s*.98);
+  if(!Number.isFinite(a.ring))a.ring=d;
+  const f=(a.ring/(a.ring+3)),rr=14+(R-14)*f;
+  glow(c,x,y,R*1.3,'#3b7d8144');
+  for(let j=0;j<80;j++){
+   const th=j*Math.PI/40,l=j%5===0?8:3;stroke(c,[x+(R-l)*Math.cos(th),y+(R-l)*Math.sin(th)],[x+R*Math.cos(th),y+R*Math.sin(th)],j%5===0?'#607698':'#3f5270',1)
+  }
+  circle(c,x,y,R*.83,'#6378993d',1);
+  circle(c,x,y,rr,'#f9c57314');circle(c,x,y,rr,gold,2);
+  for(let sign of [-1,1])circle(c,x+sign*rr,y,3.6,gold);
+  circle(c,x,y,13,gold,1.8);glow(c,x,y,31,done?'#98ffcd99':'#73e2db77');circle(c,x,y,7,mint);circle(c,x-2,y-2,2,white);
+  return
+ }
+ const P=blind?zero():a.goal, U=a.pos;
+ const project=p=>[p[0]+.47*p[2],-p[1]-.39*p[2]];
+ const b=project(P),z=project(U);
+ const span=Math.max(Math.abs(b[0]),Math.abs(z[0]),Math.abs(b[1]),Math.abs(z[1]),2.6);
+ const unit=Math.min((h-110)/(span*2),w*.36/span);
+ const screen=p=>[x+p[0]*unit,y+p[1]*unit];
+ for(let j=-4;j<=4;j++){
+   let t=j*.96*unit;stroke(c,[x-4*unit+t*.46,y-t*.39],[x+4*unit+t*.46,y-t*.39],'#31405a99');
+   stroke(c,[x+t-1.8*unit,y+1.5*unit],[x+t+1.8*unit,y-1.5*unit],'#31405a99')
+ }
+ if(mode===1){
+   const pts=Array.from({length:8},(_,i)=>screen(project([i&1?1:-1,i&2?1:-1,i&4?1:-1])));
+   const on=a.pos[3]===0;
+   if(!on)c.setLineDash([4,5]);
+   for(let i=0;i<8;i++)for(let j=1;j<=4;j*=2)if(!(i&j))stroke(c,pts[i],pts[i+j],on?'#accdfb':'#6985a9',on?1.8:1);
+   c.setLineDash([]);
+   if(on){c.fillStyle='#9cc9f81a';c.fillRect(pts[2][0],pts[2][1],unit*2,unit*2)}
+ }
+ const [u1,u2]=screen(z),[b1,b2]=screen(b);
+ c.setLineDash([3,4]);stroke(c,[u1,u2],[b1,b2],'#ffdd985f');c.setLineDash([]);
+ glow(c,b1,b2,34,'#fdad4166');circle(c,b1,b2,12,gold,2);circle(c,b1,b2,4,gold);
+ const d=distance(),rad=14+(Math.min(59,s*.54))*d/(d+3);
+ circle(c,u1,u2,rad,'#fecd78ae',1.5);glow(c,u1,u2,26,'#66ffee77');circle(c,u1,u2,7,mint);circle(c,u1-2,u2-2,2,white);
+ if(blind&&done)textAt(c,'Distance from home   '+d.toFixed(2),x,h-28,white,13,'monospace')
+}
+function refresh(){
+ cancelAnimationFrame(loop);
+ if(mode!==0||!Number.isFinite(st.ring)||Math.abs(st.ring-distance())<.01||window.matchMedia('(prefers-reduced-motion: reduce)').matches){st.ring=distance();draw();return}
+ const from=st.ring,to=distance(),begin=performance.now(),s=st;
+ function tick(t){if(s!==st)return;const a=Math.min(1,Math.max(0,(t-begin)/240));s.ring=from+(to-from)*(1-(1-a)**3);draw();if(a<1)loop=requestAnimationFrame(tick)}
+ loop=requestAnimationFrame(tick)
+}
+function plot(){
+ if(!$('history').open)return;
+ const track=$('track').selectedIndex,records=historyData.filter(a=>a.track===track),n=records.length;
+ const {c,w,h}=sheet($('plot'));if(!w)return;
+ const toShow=records.slice(-40).map(a=>a.score);
+ const desc=track>=3?'Distance from home after submission. Zero means an exact return.':'Extra steps above the shortest route, including wall contacts. Exploring a hidden direction can require an extra probe.';
+ put('scoreinfo',desc+' Lower is better. The graph shows up to 40 recent trials for this exercise.');put('stat',n+' trials');
+ if(!n){textAt(c,'Complete a trial to start the chart.',w/2,h/2,dim,14);return}
+ const mean=a=>a.reduce((t,v)=>t+v,0)/a.length;
+ put('stat',n+' trial'+(n===1?'':'s')+' · Recent mean '+mean(toShow.slice(-5)).toFixed(2)+' (last '+Math.min(n,5)+')');
+ const high=Math.max(2,Math.ceil(Math.max(...toShow)/2)*2);
+ for(let j=0;j<=2;j++){const y=h-26-(h-46)*j*.5;stroke(c,[35,y],[w-14,y],'#374362');textAt(c,String(high*j/2),25,y,dim,12,'monospace','right')}
+ const pt=(v,i)=>[40+(w-60)*i/Math.max(1,toShow.length-1),h-26-(h-46)*v/high];
+ toShow.forEach((v,i)=>{const p=pt(v,i);if(i)stroke(c,pt(toShow[i-1],i-1),p,mint,1.8);circle(c,...p,3.5,gold)});
+ textAt(c,'Trial '+(n-toShow.length+1),35,h-8,dim,11,'monospace','left');
+ if(n>1)textAt(c,'Trial '+n,w-13,h-8,dim,11,'monospace','right')
+}
+function openDetail(id){$(id).open=true;requestAnimationFrame(()=>{if(id==='history')plot();$(id).scrollIntoView({block:'start'})})}
+$('history').ontoggle=plot;$('track').onchange=plot;
+$('export').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(historyData,null,2)],{type:'application/json'}));a.href=url;a.download='Elsewhere-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('import').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>15000000)throw Error();const incoming=JSON.parse(await f.text());if(!good(incoming))throw Error();
+ const ids=new Set(historyData.map(a=>a.id));let count=0;
+ for(const r of incoming)if(!ids.has(r.id)){historyData.push(r);ids.add(r.id);count++}
+ historyData.sort((a,b)=>a.time.localeCompare(b.time));save();plot();put('msg',count+' new trials restored.')
+ }catch(err){put('msg','Choose an Elsewhere progress JSON file.')}e.target.value=''
+};
+$('clear').onclick=()=>{if(confirm('Clear saved trials on this device? Save a backup first if you want to keep them.')){historyData=[];save();plot();put('msg','History cleared.')}};
+$('logs').onclick=()=>openDetail('history');$('explain').onclick=()=>openDetail('about');
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(+b.dataset.mode));
+$('restart').onclick=()=>start(mode);
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ const target=e.target;
+ const key=e.key||'';
+ if(target.isContentEditable||target.tagName==='TEXTAREA')return;
+ if(target.tagName==='INPUT'&&target.type!=='range')return;
+ if((target.tagName==='SELECT'||target.type==='range')&&key.startsWith('Arrow'))return;
+ let k=keys.indexOf(key.length===1?key.toLowerCase():key);
+ if(k<0&&/^Key[FJWS]$/.test(e.code||''))k=keys.indexOf(e.code.slice(3).toLowerCase());
+ if(k>=0&&st.phase==='done'){put('feedback','Trial complete. Choose the next trial or restart this exercise to move again.');return}
+
+ if(allowed(k)){e.preventDefault();if(!e.repeat)takeStep(k)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.phase==='watch'){clearTimeout(interval);st.phase='ready';st.shown=-1;st.pos=zero();resetActions();add('Restart route',watch,true);showFeedback('Paused','Your tab was hidden. Watch the full route again.');draw()}});
+new ResizeObserver(()=>{draw();plot()}).observe($('screen'));
+storageNote();start(0)
+})();
+</script></body></html>
