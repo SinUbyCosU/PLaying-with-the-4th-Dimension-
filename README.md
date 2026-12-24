@@ -32,5 +32,4 @@ Where:
 * $h'$ is the steered activation state.
 
 ## Summary
-
 By adding $v_w$ directly to the hidden representations, this approach artificially induces the internal activation pattern associated with physical displacement along the fourth dimension without altering the input coordinates.
